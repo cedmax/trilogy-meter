@@ -21,11 +21,11 @@ export default memo(({ updatedAt }) => (
       <br />
       Ratings from{" "}
       <a rel="noopener noreferrer" href="https://www.imdb.com">
-        <img width="50" src="/imdb.png" alt="IMDb" />
+        <img width="50" src={`${process.env.PUBLIC_URL}/imdb.png`} alt="IMDb" />
       </a>{" "}
       and{" "}
       <a rel="noopener noreferrer" href="https://www.themoviedb.org">
-        <img width="60" src="/tmdb.png" alt="The Movie Database" />
+        <img width="60" src={`${process.env.PUBLIC_URL}/tmdb.png`} alt="The Movie Database" />
       </a>
       , last fetched
       <time dateTime={formatIso(updatedAt)}> {formatReadable(updatedAt)}</time>.
