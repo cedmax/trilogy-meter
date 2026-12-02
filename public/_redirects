@@ -1,0 +1,14 @@
+# Enable only after Trilogy Meter is working at bearded.net/trilogies/.
+# Match the legacy hostname only; the Netlify origin must remain proxyable.
+https://trilogies.dsgn.it/  https://bearded.net/trilogies/  301!
+https://trilogies.dsgn.it/index.html  https://bearded.net/trilogies/  301!
+https://trilogies.dsgn.it/trilogies/  https://bearded.net/trilogies/  301!
+https://trilogies.dsgn.it/trilogies/index.html  https://bearded.net/trilogies/  301!
+https://trilogies.dsgn.it/trilogies/*  https://bearded.net/trilogies/:splat  301!
+https://trilogies.dsgn.it/*  https://bearded.net/trilogies/:splat  301!
+http://trilogies.dsgn.it/  https://bearded.net/trilogies/  301!
+http://trilogies.dsgn.it/index.html  https://bearded.net/trilogies/  301!
+http://trilogies.dsgn.it/trilogies/  https://bearded.net/trilogies/  301!
+http://trilogies.dsgn.it/trilogies/index.html  https://bearded.net/trilogies/  301!
+http://trilogies.dsgn.it/trilogies/*  https://bearded.net/trilogies/:splat  301!
+http://trilogies.dsgn.it/*  https://bearded.net/trilogies/:splat  301!
