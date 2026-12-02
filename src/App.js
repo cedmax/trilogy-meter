@@ -5,6 +5,7 @@ import Footer from "./Footer";
 import FlipMove from "react-flip-move";
 import cssStyles from "./App.module.css";
 import queryString from "query-string";
+import { buildStateUrl } from "./helpers/url";
 import {
   filter as filterHelper,
   decade as decadeHelper,
@@ -71,13 +72,7 @@ class App extends Component {
   }
 
   buildUrl(newState) {
-    const qsObj = {
-      ...readQs(),
-      ...newState,
-    };
-    delete qsObj.disableAnim;
-    const qs = queryString.stringify(qsObj);
-    return `${location.origin}/${qs ? `?${qs}` : ""}`;
+    return buildStateUrl(location, newState);
   }
 
   updateState = state => {
