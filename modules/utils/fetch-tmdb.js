@@ -7,7 +7,7 @@ module.exports = async ({ imdb }) => {
     language: "en-US",
     external_source: "imdb_id",
   }, data => {
-    if (data && data.status_code === 25) throw error("rate limited", true);
+    if (data && data.status_code === 25) throw error("rate limited", true, "RATINGS_RATE_LIMIT");
     if (!data || !Array.isArray(data.movie_results)) throw error("invalid API response");
     const result = data.movie_results[0] || {};
     const rating = decimalRounding(result.vote_average);
