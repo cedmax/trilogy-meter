@@ -1,14 +1,26 @@
-# Enable only after Trilogy Meter is working at bearded.net/trilogies/.
-# Match the legacy hostname only; the Netlify origin must remain proxyable.
-https://trilogies.dsgn.it/  https://bearded.net/trilogies/  301!
-https://trilogies.dsgn.it/index.html  https://bearded.net/trilogies/  301!
-https://trilogies.dsgn.it/trilogies/  https://bearded.net/trilogies/  301!
-https://trilogies.dsgn.it/trilogies/index.html  https://bearded.net/trilogies/  301!
-https://trilogies.dsgn.it/trilogies/*  https://bearded.net/trilogies/:splat  301!
-https://trilogies.dsgn.it/*  https://bearded.net/trilogies/:splat  301!
-http://trilogies.dsgn.it/  https://bearded.net/trilogies/  301!
-http://trilogies.dsgn.it/index.html  https://bearded.net/trilogies/  301!
-http://trilogies.dsgn.it/trilogies/  https://bearded.net/trilogies/  301!
-http://trilogies.dsgn.it/trilogies/index.html  https://bearded.net/trilogies/  301!
-http://trilogies.dsgn.it/trilogies/*  https://bearded.net/trilogies/:splat  301!
-http://trilogies.dsgn.it/*  https://bearded.net/trilogies/:splat  301!
+# Legacy hostname only: never redirect the Netlify proxy origin.
+https://trilogies.dsgn.it/  https://bearded.net/trilogy-meter/  301!
+https://trilogies.dsgn.it/index.html  https://bearded.net/trilogy-meter/  301!
+https://trilogies.dsgn.it/trilogy-meter/  https://bearded.net/trilogy-meter/  301!
+https://trilogies.dsgn.it/trilogy-meter/index.html  https://bearded.net/trilogy-meter/  301!
+https://trilogies.dsgn.it/trilogies/  https://bearded.net/trilogy-meter/  301!
+https://trilogies.dsgn.it/trilogies/index.html  https://bearded.net/trilogy-meter/  301!
+https://trilogies.dsgn.it/trilogy-meter/*  https://bearded.net/trilogy-meter/:splat  301!
+https://trilogies.dsgn.it/trilogies/*  https://bearded.net/trilogy-meter/:splat  301!
+https://trilogies.dsgn.it/*  https://bearded.net/trilogy-meter/:splat  301!
+http://trilogies.dsgn.it/  https://bearded.net/trilogy-meter/  301!
+http://trilogies.dsgn.it/index.html  https://bearded.net/trilogy-meter/  301!
+http://trilogies.dsgn.it/trilogy-meter/  https://bearded.net/trilogy-meter/  301!
+http://trilogies.dsgn.it/trilogy-meter/index.html  https://bearded.net/trilogy-meter/  301!
+http://trilogies.dsgn.it/trilogies/  https://bearded.net/trilogy-meter/  301!
+http://trilogies.dsgn.it/trilogies/index.html  https://bearded.net/trilogy-meter/  301!
+http://trilogies.dsgn.it/trilogy-meter/*  https://bearded.net/trilogy-meter/:splat  301!
+http://trilogies.dsgn.it/trilogies/*  https://bearded.net/trilogy-meter/:splat  301!
+http://trilogies.dsgn.it/*  https://bearded.net/trilogy-meter/:splat  301!
+
+# Direct-origin access to the prefixed build assets. Keep these in the
+# published directory, since ZIP API deploys do not run Netlify builds.
+/trilogy-meter/  /index.html  200
+/trilogy-meter/*  /:splat  200
+/trilogies/  /index.html  200
+/trilogies/*  /:splat  200

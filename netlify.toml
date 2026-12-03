@@ -1,17 +1,2 @@
 [build]
-  functions = "functions"
-
-[functions]
-  node_bundler = "esbuild"
-
-# The build uses /trilogies for public assets. Keep the standalone origin
-# usable during the migration, while Bearded proxies to the unprefixed files.
-[[redirects]]
-  from = "/trilogies/"
-  to = "/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/trilogies/*"
-  to = "/:splat"
-  status = 200
+  publish = "build"
