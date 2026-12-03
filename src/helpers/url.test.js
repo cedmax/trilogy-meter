@@ -10,7 +10,7 @@ test("keeps the mount and preserves existing query state", () => {
 });
 
 test("supports the original standalone URL and clearing filters", () => {
-  const url = new URL(buildStateUrl(new URL("https://trilogy-meter.dsgn.it/?filter=Batman&show=all"), { filter: undefined }));
+  const url = new URL(buildStateUrl(new URL("https://trilogies.dsgn.it/?filter=Batman&show=all"), { filter: undefined }));
   expect(url.pathname).toBe("/");
   expect(url.searchParams.has("filter")).toBe(false);
   expect(url.searchParams.get("show")).toBe("all");
