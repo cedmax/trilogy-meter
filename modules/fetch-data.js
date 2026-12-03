@@ -3,10 +3,8 @@ const fetchTMDB = require("./utils/fetch-tmdb");
 const { getAverage, getDelta } = require("./utils/math");
 
 const fetchMovieData = async imdb => {
-  const [imdbData, tmdbData] = await Promise.all([
-    fetchImdb({ imdb }),
-    fetchTMDB({ imdb }),
-  ]);
+  const imdbData = await fetchImdb({ imdb });
+  const tmdbData = await fetchTMDB({ imdb });
 
   return {
     imdb,
@@ -27,7 +25,11 @@ module.exports = async series => {
           serie.movies.length
         } movies`
       );
-      const movies = await Promise.all(serie.movies.map(fetchMovieData));
+      const movies = [];
+      for (const imdb of serie.movies) {
+        movies.push(await fetchMovieData(imdb));
+        await new Promise(resolve => setTimeout(resolve, 150));
+      }
       results.push({
         ...serie,
         movies,
@@ -49,7 +51,7 @@ module.exports = async series => {
         },
       });
     } catch (e) {
-      console.log(e);
+      throw e;
     }
   }
   return results;
