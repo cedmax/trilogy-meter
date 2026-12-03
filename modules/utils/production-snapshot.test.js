@@ -6,12 +6,12 @@ const score = { imdb: "7.0", tmdb: 7 };
 const snapshot = { updated: 1700000000000, series: [{
   title: "Example",
   movies: expected[0].movies.map(imdb => ({
-    imdb, title: "Movie", year: 2000, poster: "https://example.test/poster.jpg",
+    imdb, title: "Movie & < Sequel </script>", year: 2000, poster: "https://example.test/poster.jpg",
     rating: { imdb: 7, tmdb: null }, votes: { imdb: 10, tmdb: null },
   })),
   average: score, delta: score, trilogyAverage: score, trilogyDelta: score,
 }] };
-const html = '<script type="application/json" id="movies">' + JSON.stringify(snapshot) + '</script>';
+const html = '<script type="application/json" id="movies">' + JSON.stringify(snapshot).replace(/</g, "\\u003c") + '</script>';
 
 (async () => {
   assert.deepStrictEqual(parseSnapshot(html, expected), snapshot);

@@ -44,7 +44,8 @@ function parseSnapshot(html, expected) {
   if (node.length !== 1) throw new Error("Production ratings JSON node missing or duplicated");
   let snapshot;
   try {
-    snapshot = JSON.parse(node.text());
+    // Cheerio's .text() getter excludes script contents. Read raw script HTML.
+    snapshot = JSON.parse(node.html());
   } catch (_) {
     throw new Error("Production ratings JSON is malformed");
   }
