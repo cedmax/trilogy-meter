@@ -6,7 +6,7 @@ A small project to prove this image wrong
 
 ## Deployment
 
-The independent Netlify site is `https://trilogies-meter.netlify.app/`. Its public URL is `https://bearded.net/trilogy-meter/`, with Bearded proxying the page and assets. The build uses `/trilogy-meter` as its asset base. The published `public/_redirects` file contains the legacy hostname redirects and the origin's internal asset rewrites. Keep `trilogies.dsgn.it` assigned to the Netlify site with HTTPS active; do not redirect the Netlify origin hostname.
+The independent Netlify site is `https://trilogies-meter.netlify.app/`. Its public URL is `https://bearded.net/trilogy-meter/`, with Bearded proxying the page and assets. The build uses `/trilogy-meter` as its asset base. The published `public/_redirects` file contains the legacy hostname redirects and the origin's internal asset rewrites. Keep `trilogies.dsgn.it` assigned to the Netlify site with HTTPS active. Only the root URL of the Netlify origin redirects to the public homepage; leave `/index.html` and other origin paths available for the Bearded proxy and ratings fallback. Do not add a wildcard redirect for the Netlify origin.
 
 GitHub Actions builds on pushes to `master`, manual runs from `master`, and Mondays at 00:00 UTC (the former Netlify schedule). PRs run tests and compile using the checked-in ratings snapshot, without API credentials or deployment. Production builds refresh ratings before compilation, ZIP the `build/` contents, upload them to the existing Netlify site through its deploy API, and wait for a ready deploy. There is no Netlify CLI or Netlify build.
 
