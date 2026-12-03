@@ -8,7 +8,7 @@ module.exports = async ({ imdb }) => {
   }, data => {
     if (!data || data.Response !== "True") {
       const reason = String(data && data.Error || "");
-      if (/limit|quota/i.test(reason)) throw error("request quota exhausted");
+      if (/limit|quota/i.test(reason)) throw error("request quota exhausted", false, "RATINGS_QUOTA");
       if (/key|unauthoriz/i.test(reason)) throw error("API key rejected");
       if (/not found/i.test(reason)) throw error("movie not found");
       throw error("API returned an unsuccessful response");

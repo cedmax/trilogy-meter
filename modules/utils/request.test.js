@@ -27,8 +27,8 @@ const { request, error } = require("./request");
 
   calls = 0;
   await assert.rejects(request("OMDb", "tt1", "unused", {}, () => {
-    throw error("request quota exhausted");
-  }, { ...opts, get: async () => { calls++; return { data: {} }; } }), /quota exhausted/);
+    throw error("request quota exhausted", false, "RATINGS_QUOTA");
+  }, { ...opts, get: async () => { calls++; return { data: {} }; } }), e => e.code === "RATINGS_QUOTA" && /quota exhausted/.test(e.message));
   assert.strictEqual(calls, 1);
 
   calls = 0;
