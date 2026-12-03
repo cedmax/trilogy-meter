@@ -30,7 +30,9 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
       - name: Test
-        run: yarn test --watchAll=false --runInBand
+        run: |
+          node modules/utils/request.test.js
+          yarn test --watchAll=false --runInBand
       - name: Compile checked-in snapshot (pull requests)
         if: github.event_name == 'pull_request'
         env:
